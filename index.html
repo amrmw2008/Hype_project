@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edge Computing by HYPE</title>
+<meta name="claude:search" content="An animated e-magazine by team HYPE about edge and cloud computing in smart cities. Five chapters with orbiting hero art, a data path demo, comparison table, energy chart, glossary and poll.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5f7;--card:#fff;--ink:#35142b;--wine:#7b1e55;--rose:#e0699b;--blush:#f6d9e5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0c18;--card:#2d1426;--ink:#f9e8f0;--wine:#ffa6cb;--rose:#e0699b;--blush:#4a2140;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0c18;--card:#2d1426;--ink:#f9e8f0;--wine:#ffa6cb;--rose:#e0699b;--blush:#4a2140;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.85 Manrope,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(3.2rem,11vw,7rem);color:var(--wine)}
+h2{font-size:clamp(2rem,6vw,3.4rem);color:var(--wine);margin-bottom:20px}
+h3{font-size:1.35rem;margin:28px 0 6px}
+p{max-width:68ch;margin-bottom:14px}
+.in{max-width:980px;margin:auto;padding:0 22px}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:30px;padding-block:70px}
+header .t{flex:1 1 360px}
+.orb{flex:0 1 300px;aspect-ratio:1;margin:auto;width:280px;position:relative;border-radius:50%;display:grid;place-items:center;font-size:5rem;background:radial-gradient(circle,var(--blush) 30%,transparent 70%)}
+.orb i{position:absolute;inset:0;border:1px solid var(--rose);border-radius:50%;animation:spin 12s linear infinite}
+.orb i:nth-child(2){inset:14%;animation-duration:8s;animation-direction:reverse}
+.orb i:after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--wine);box-shadow:0 0 18px var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);z-index:5;display:flex;gap:26px;overflow-x:auto;padding:14px 22px;justify-content:safe center;border-block:1px solid var(--blush)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+section{padding:70px 0}
+section:nth-of-type(even){background:var(--card)}
+section .in{opacity:0;transform:translateY(40px);transition:.9s}
+section.on .in{opacity:1;transform:none}
+.ch{font:italic 500 1.3rem Fraunces,Georgia,serif;color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:22px 0}
+.grid div{border-top:4px solid var(--rose);background:var(--blush);padding:18px;border-radius:0 0 22px 22px}
+.grid h3{margin-top:0}
+blockquote{font:italic 500 clamp(1.5rem,4vw,2.2rem)/1.4 Fraunces,Georgia,serif;color:var(--wine);border-left:4px solid var(--rose);padding-left:20px;margin:30px 0}
+.map{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;font-size:3rem;position:relative;margin:24px 0}
+.map small{display:block;font-size:1rem}
+.dot{position:absolute;top:12px;left:16%;font-size:1.5rem;opacity:0}
+.dot.edge{animation:edge 1.2s forwards}
+.dot.cloud{animation:cloud 3s forwards}
+@keyframes edge{0%{left:16%;opacity:1}100%{left:47%;opacity:1}}
+@keyframes cloud{0%{left:16%;opacity:1}100%{left:80%;opacity:1}}
+button{font:700 1rem Manrope,sans-serif;background:var(--wine);color:var(--bg);border:0;border-radius:99px;padding:10px 22px;margin:4px;cursor:pointer}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--rose)}
+.bar{background:var(--wine);color:var(--bg);border-radius:99px;padding:6px 18px;margin:12px 0;width:0;white-space:nowrap;transition:width 1.8s;max-width:none}
+.on .bar{width:var(--w)}
+footer{background:#35142b;color:#f9e8f0;text-align:center;padding:50px 20px;font:italic 1.5rem Fraunces,Georgia,serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}section .in{opacity:1;transform:none}.dot.edge{opacity:1;left:47%}.dot.cloud{opacity:1;left:80%}}
+.grid div{cursor:pointer;transition:transform .25s,box-shadow .25s,background .3s}
+.grid div:hover{box-shadow:0 18px 36px #e0699b66}
+.grid div.pick{background:var(--wine);color:var(--bg)}
+tr{transition:background .25s}
+tr:hover td{background:var(--blush)}
+nav a{transition:.25s}
+nav a:hover{color:var(--rose);transform:translateY(-3px)}
+button{transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px #e0699b88}
+h1,h2{transition:letter-spacing .3s}
+h1:hover,h2:hover{letter-spacing:.03em}
+.flow{text-align:center}
+.flow p{border:2px solid var(--rose);border-radius:18px;padding:10px 16px;margin:6px auto;max-width:340px}
+.flow .ask{background:var(--blush);font-weight:700;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.glow{position:fixed;width:260px;height:260px;margin:-130px;border-radius:50%;background:radial-gradient(circle,#e0699b33,transparent 70%);pointer-events:none;left:-300px;top:0;z-index:4}
+.spark{position:fixed;width:9px;height:9px;margin:-4px;border-radius:50%;background:var(--rose);pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="t"><p class="ch">A project by team HYPE</p><h1>Edge Computing</h1>
+<p>Every second, traffic lights, buses, cameras and phones create huge amounts of data. Where should all of it be processed? Our magazine asks: to what extent does edge computing reduce energy use in smart cities compared with relying entirely on the cloud?</p></div>
+<div class="orb" aria-hidden="true"><i></i><i></i>🏙️</div>
+</div></header>
+<nav><a href="#s1">Concepts</a><a href="#s2">Smart city</a><a href="#s3">Comparison</a><a href="#s4">Energy</a><a href="#s5">Evaluation</a><a href="#words">Glossary</a></nav>
+
+<section id="s1"><div class="in">
+<p class="ch">Chapter one</p><h2>Cloud and edge, explained</h2>
+<p><b>Cloud computing</b> means using powerful computers in large data centers over the internet. A device sends its data there, the servers process and store it, and the answer travels back. It is what happens when you save photos online or stream a video.</p>
+<p><b>Edge computing</b> moves part of that work close to where the data is born: inside a camera, a car, or a small server on the same street. Only what is really needed, such as a summary or an alert, goes on to the cloud.</p>
+<blockquote>Think of it as solving a problem in your own classroom instead of mailing it to another city.</blockquote>
+<h3>Follow the data</h3>
+<div class="map"><div>🚦<small>Device</small></div><div>📦<small>Edge</small></div><div>☁️<small>Cloud</small></div><span class="dot" id="dot">💌</span></div>
+<button data-go="edge">Send to edge</button><button data-go="cloud">Send to cloud</button>
+</div></section>
+
+<section id="s2"><div class="in">
+<p class="ch">Chapter two</p><h2>Inside a smart city</h2>
+<p>A smart city uses sensors and connected systems to make daily life safer, faster and less wasteful. Each system produces data that must be processed somewhere.</p>
+<div class="grid">
+<div><h3>Traffic lights</h3><p>Cameras count vehicles and adjust green time to reduce queues. This can be done at the junction itself.</p></div>
+<div><h3>Self-driving buses</h3><p>Cameras and radar watch the road. Braking cannot wait for a distant server, so the bus decides on board.</p></div>
+<div><h3>Smart street lights</h3><p>Lamps brighten when someone passes and dim when the street is empty.</p></div>
+<div><h3>Waste bins</h3><p>Sensors report when a bin is full, so trucks only drive where they are needed.</p></div>
+</div>
+<h3>How the system decides</h3>
+<div class="flow"><p>Sensors collect data</p><b>↓</b><p class="ask">Is an instant decision needed?</p><div class="two"><div><b>Yes ↓</b><p>Process at the edge (braking, signal change)</p></div><div><b>No ↓</b><p>Send to the cloud (storage, city planning)</p></div></div></div>
+</div></section>
+
+<section id="s3"><div class="in">
+<p class="ch">Chapter three</p><h2>Edge versus cloud</h2>
+<p>Neither one wins everywhere. The right choice depends on how fast the answer is needed, how much data there is and how heavy the calculation is.</p>
+<div class="wrap"><table><tr><th>Feature</th><th>Edge</th><th>Cloud</th></tr>
+<tr><td>Response time</td><td>Usually faster</td><td>Slower due to distance</td></tr>
+<tr><td>Data sent over the network</td><td>Small</td><td>Large</td></tr>
+<tr><td>Transfer energy</td><td>Lower</td><td>Higher</td></tr>
+<tr><td>Computing power</td><td>Limited</td><td>Very large</td></tr>
+<tr><td>Storage</td><td>Small, short term</td><td>Large, long term</td></tr>
+<tr><td>Without internet</td><td>Local tasks can continue</td><td>Service is unreachable</td></tr>
+<tr><td>Typical response time*</td><td>Often under 50 ms</td><td>100 to 500 ms</td></tr>
+<tr><td>Assumed energy per GB**</td><td>0.5 kWh (processing)</td><td>0.7 kWh transfer + 1.5 kWh processing</td></tr></table></div>
+<p><small>* AI processing figures from <a style="color:inherit" href="https://builtin.com/artificial-intelligence/edge-ai-energy-solution" target="_blank" rel="noopener">Built In</a>. ** Assumptions used in a research study, not measurements: <a style="color:inherit" href="https://arxiv.org/pdf/2501.14823" target="_blank" rel="noopener">arXiv 2501.14823</a>.</small></p>
+</div></section>
+
+<section id="s4"><div class="in">
+<p class="ch">Chapter four</p><h2>The energy question</h2>
+<p>Moving data costs energy. It passes through antennas, routers and cables before reaching a data center, which also needs power for servers and cooling. When data is filtered locally, much less of it has to make that journey.</p>
+<p class="bar" style="--w:100%">Cloud only: 100</p>
+<p class="bar" style="--w:70%">Edge and cloud: about 70</p>
+<p><small>Estimate from a smart energy grid simulation: median saving 30.2%, maximum 69.65%. It is not a measurement from a real city. <a style="color:inherit" href="https://arxiv.org/pdf/2510.11286" target="_blank" rel="noopener">Source: arXiv 2510.11286</a></small></p>
+<p>Edge devices consume electricity too. If they sit idle or are badly designed, part of the saving disappears.</p>
+</div></section>
+
+<section id="s5"><div class="in">
+<p class="ch">Chapter five</p><h2>Is the edge enough?</h2>
+<div class="grid">
+<div><h3>Cost</h3><p>A city needs many devices, and each one must be bought and installed.</p></div>
+<div><h3>Maintenance</h3><p>Equipment spread across streets is harder to repair and update.</p></div>
+<div><h3>Security</h3><p>Every device is a possible target and needs protection.</p></div>
+<div><h3>Need for the cloud</h3><p>City-wide analysis and large storage still belong in data centers.</p></div>
+</div>
+<blockquote>Our answer: edge computing can cut energy use, but the best smart city combines edge and cloud.</blockquote>
+<p>Quick poll: did you know what a smart city is?</p>
+<button class="vote">Yes</button><button class="vote">A little</button><button class="vote">No</button><p id="thanks" aria-live="polite"></p>
+</div></section>
+
+<section id="words"><div class="in">
+<h2>Glossary</h2>
+<p><b>Latency:</b> the delay between sending a request and getting a response.</p>
+<p><b>Bandwidth:</b> how much data a connection can carry in a given time.</p>
+<p><b>Data center:</b> a building full of servers that store and process data.</p>
+<p><b>Sensor:</b> a part that measures something, such as movement or temperature.</p>
+</div></section>
+<footer>Made by team HYPE</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.05});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const d=document.getElementById('dot');d.className='dot';void d.offsetWidth;d.className='dot '+b.dataset.go});
+document.querySelectorAll('.vote').forEach(b=>b.onclick=()=>{document.getElementById('thanks').textContent=`Thank you! Your answer: ${b.textContent}`});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const glow=document.createElement('div');glow.className='glow';document.body.append(glow);
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+addEventListener('click',e=>{if(calm||!e.clientX)return;for(let i=0;i<10;i++){const s=document.createElement('span');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);const a=i*Math.PI/5;s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*55}px,${Math.sin(a)*55}px) scale(0)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>s.remove()}});
+document.querySelectorAll('.grid div').forEach(c=>{c.onclick=()=>c.classList.toggle('pick');c.onpointermove=e=>{if(calm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(500px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`};c.onpointerleave=()=>c.style.transform=''});
+</script>
+</body>
+</html>
